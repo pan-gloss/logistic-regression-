@@ -1,25 +1,71 @@
 # Logistic Regression as a Neural Network
 
-Ce dépôt contient un projet de régression logistique implémentée comme un réseau de neurones.
+Ce dépôt montre comment implémenter une régression logistique en utilisant une architecture de réseau de neurones simple. L'objectif est d'appliquer les concepts de propagation avant, rétropropagation et optimisation à un jeu de données de classification binaire.
 
-## Contenu
+## Description du projet
 
-- `TP1.ipynb` : Notebook principal avec le code et l'explication.
-- `Logistic Regression as a Neural Network/` : dossier du projet contenant les sources et les données.
-  - `lr_utils.py` : fonctions utilitaires pour le modèle.
-  - `datasets/` : jeux de données `train_catvnoncat.h5` et `test_catvnoncat.h5`.
-  - `images/` : images utilisées dans le notebook.
+Le projet contient un notebook (`TP1.ipynb`) qui :
 
-## Installation de Git
+- charge et visualise des images de chats et non-chats ;
+- initialise les paramètres du modèle ;
+- exécute une propagation avant et arrière ;
+- calcule la perte et la précision ;
+- met à jour les paramètres avec la descente de gradient ;
+- teste le modèle sur un ensemble de données de validation.
 
-1. Installez Git depuis : https://git-scm.com/download/win
-2. Lors de l'installation, activez l'option pour ajouter Git au `PATH`.
-3. Après installation, ouvrez un terminal et vérifiez :
+## Structure du dépôt
+
+- `TP1.ipynb`
+  - Notebook Jupyter principal.
+  - Contient le code, les explications et les résultats d'exécution.
+- `Logistic Regression as a Neural Network/`
+  - Dossier du projet principal.
+  - `lr_utils.py` : fonctions utilitaires pour le chargement des données, la normalisation, et la manipulation des images.
+  - `datasets/` : jeux de données au format HDF5.
+    - `train_catvnoncat.h5` : données d'entraînement.
+    - `test_catvnoncat.h5` : données de test.
+  - `images/` : images utilisées pour l'illustration et les tests visuels.
+- `README.md` : documentation du projet.
+
+## Détails du notebook
+
+Le notebook couvre les étapes suivantes :
+
+1. Chargement des données
+   - chargement du dataset HDF5 ;
+   - visualisation des exemples d'images ;
+   - inspection des dimensions des ensembles d'entraînement et de test.
+2. Prétraitement
+   - redimensionnement et vectorisation des images ;
+   - normalisation des valeurs de pixels ;
+   - conversion des étiquettes en format adapté.
+3. Implémentation du modèle
+   - initialisation des paramètres ;
+   - définition de la fonction de propagation avant ;
+   - calcul du coût de la régression logistique ;
+   - propagation arrière pour calculer les gradients.
+4. Entraînement
+   - boucle de descente de gradient ;
+   - suivi du coût et de la précision pendant l'entraînement.
+5. Évaluation
+   - prédiction sur le jeu de test ;
+   - calcul de la précision finale ;
+   - affichage d'exemples classés.
+
+## Exécution du projet
+
+1. Ouvrez le dossier du projet dans VS Code ou Jupyter.
+2. Lancez Jupyter Notebook ou Jupyter Lab :
    ```powershell
-   git --version
+   jupyter notebook TP1.ipynb
+   ```
+3. Exécutez les cellules du notebook dans l'ordre.
+4. Si besoin, installez les dépendances Python nécessaires :
+   ```powershell
+   pip install numpy matplotlib h5py jupyter
    ```
 
-## Utilisation Git
+## Utilisation de Git
 
 Dans le dossier du projet, exécutez :
 
@@ -32,8 +78,8 @@ git commit -m "Initial commit"
 git push -u origin master
 ```
 
-> Si vous rencontrez des erreurs d'authentification, utilisez un token d'accès personnel GitHub au lieu d'un mot de passe.
+> Si vous utilisez l'authentification GitHub, créez un token d'accès personnel et utilisez-le comme mot de passe si nécessaire.
 
-## Remarque
+## Conseil
 
-Le fichier `git-installer.exe` n'est pas nécessaire dans le dépôt. Vous pouvez le supprimer avant de pousser pour alléger le dépôt.
+Supprimez le fichier `git-installer.exe` du dossier du projet avant de pousser, car il n'est pas utile dans le dépôt et il augmente la taille du commit.
